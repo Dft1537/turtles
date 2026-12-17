@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Черепахи: факти</title>
+<meta name="claude:search" content="Сторінка з цікавими фактами про черепах українською мовою. Можна фільтрувати факти за темами (тіло, життя, море, суша) і натискати кнопку, щоб побачити випадковий факт. Схожа на добірку цікавинок про тварин або енциклопедичну листівку.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf3ea; --ink:#12302f; --muted:#4a6563; --card:#fbfdfb; --line:#c5d8c9;
+  --hero:#14595a; --hero-ink:#f1f8ef; --shell:#e8a33d; --chip:#d7e8da;
+  --c-body:#e8a33d; --c-life:#7a5cc4; --c-sea:#1f8fb3; --c-land:#6a9a2f;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0c1c1c; --ink:#e4f0e6; --muted:#9db9b5; --card:#142b2b; --line:#24433f;
+    --hero:#0f3f40; --hero-ink:#f1f8ef; --chip:#1c3a38;
+    --c-life:#a58cf0; --c-sea:#4cc0e6; --c-land:#9ccd54;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c1c1c; --ink:#e4f0e6; --muted:#9db9b5; --card:#142b2b; --line:#24433f;
+  --hero:#0f3f40; --hero-ink:#f1f8ef; --chip:#1c3a38;
+  --c-life:#a58cf0; --c-sea:#4cc0e6; --c-land:#9ccd54;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+.hero{position:relative;background:var(--hero);color:var(--hero-ink);overflow:hidden;padding:56px 20px 64px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero-in{position:relative;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(3rem,15vw,7rem);line-height:.95;margin:0 0 16px;font-weight:800;letter-spacing:-.03em}
+.hero p{font-size:1.15rem;max-width:34ch;margin:0 0 28px;color:var(--hero-ink);opacity:.92}
+button{font:inherit;cursor:pointer}
+.pick{background:var(--shell);color:#2a1a00;border:0;border-radius:999px;padding:14px 26px;font-weight:700;font-size:1rem}
+.pick:focus-visible,.chip:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pick:active{transform:scale(.97)}
+main{max-width:760px;margin:0 auto;padding:0 20px 56px}
+#random{margin:-34px 0 28px;position:relative;background:var(--card);border:2px solid var(--shell);border-radius:18px;padding:20px 22px;min-height:96px;box-shadow:0 6px 0 var(--shell)}
+#random b{display:block;margin-bottom:4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.chip{background:var(--chip);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font-weight:500}
+.chip[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+.grid{display:grid;gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.fact{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:6px 16px 16px 6px;padding:16px 18px}
+.fact h2{font-size:1.1rem;margin:0 0 6px;line-height:1.3}
+.fact p{margin:0;color:var(--muted)}
+.fact small{display:block;margin-top:10px;font-weight:700;color:var(--c)}
+[data-t="body"]{--c:var(--c-body)}[data-t="life"]{--c:var(--c-life)}[data-t="sea"]{--c:var(--c-sea)}[data-t="land"]{--c:var(--c-land)}
+.fact[hidden]{display:none}
+footer{text-align:center;color:var(--muted);padding:0 20px 32px;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg aria-hidden="true"><defs><pattern id="h" width="60" height="104" patternUnits="userSpaceOnUse"><path d="M30 2l26 15v30L30 62 4 47V17zM0 54l4 0M60 54l-4 0M30 62v30" fill="none" stroke="#9fd3c8" stroke-width="2" opacity=".55"/><path d="M0 106l4-15 26-15M60 106l-4-15-26-15" fill="none" stroke="#9fd3c8" stroke-width="2" opacity=".55"/></pattern></defs><rect width="100%" height="100%" fill="url(#h)"/></svg>
+  <div class="hero-in">
+    <h1>Черепахи</h1>
+    <p>Двадцять фактів про тварин, які старші за багатьох динозаврів.</p>
+    <button class="pick" id="btn">Випадковий факт</button>
+  </div>
+</header>
+<main>
+  <div id="random" aria-live="polite"><b>Натисніть кнопку вгорі</b>Тут з’явиться випадковий факт про черепах.</div>
+  <div class="filters" role="group" aria-label="Теми">
+    <button class="chip" aria-pressed="true" data-f="all">Усі</button>
+    <button class="chip" aria-pressed="false" data-f="body">Тіло</button>
+    <button class="chip" aria-pressed="false" data-f="life">Життя</button>
+    <button class="chip" aria-pressed="false" data-f="sea">Море</button>
+    <button class="chip" aria-pressed="false" data-f="land">Суша</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>Факти зібрано зі загальновідомих зоологічних джерел.</footer>
+<script>
+var F=[
+["body","Панцир — це частина скелета","Він зрощений із хребтом і ребрами та складається з понад 50 кісток. Тому черепаха не може вилізти зі свого панцира."],
+["body","Зубів немає","Замість зубів у черепах гострий роговий дзьоб, яким вони відкушують і перетирають їжу."],
+["body","Дихання не лише легенями","Деякі прісноводні черепахи, наприклад австралійська черепаха з річки Фіцрой, поглинають частину кисню через клоаку."],
+["life","Старші за динозаврів?","Перші предки черепах з’явилися понад 200 мільйонів років тому, у добу перших динозаврів."],
+["life","Стать залежить від температури","У більшості видів стать черенят визначає температура, за якої розвиваються яйця: тепліше дає одну стать, прохолодніше — іншу."],
+["life","Джонатан — рекордсмен","Сейшельська гігантська черепаха Джонатан народилася близько 1832 року й вважається найстарішою відомою сухопутною твариною."],
+["life","Зимівля на дні","Деякі прісноводні черепахи переживають зиму на дні замерзлого ставка, майже не рухаючись і майже не дихаючи."],
+["sea","Шкіряста черепаха — глибоководна","Вона сягає близько двох метрів завдовжки, може важити до 900 кг і пірнає глибше ніж на 1000 метрів."],
+["sea","Повернення додому","Морські черепахи нерідко відкладають яйця на тому ж узбережжі, де самі вилупилися, пропливши тисячі кілометрів."],
+["sea","Дорослі зелені черепахи — вегетаріанці","Дорослі зелені черепахи переважно їдять морську траву та водорості. Молоді їдять і дрібних тварин."],
+["sea","Складний старт","З пляжу до моря добирається лише невелика частка черенят: на них полюють птахи, краби й інші хижаки."],
+["land","Велетні Галапагосів","Галапагоські гігантські черепахи можуть важити до 400 кг і жити понад століття."],
+["land","Українська черепаха","Болотяна черепаха — єдиний вид черепах, що природно мешкає в Україні."],
+["body","Панцир відчуває дотик","У панцирі є нервові закінчення, тому черепаха відчуває, коли до нього торкаються."],
+["body","Найменша черепаха","Крапчастий падлопер із Південної Африки завдовжки близько 10 см і важить не більше 150 г."],
+["life","Вуха без вушних раковин","Зовнішніх вух у черепах немає, але вони добре чують низькі звуки, які передаються через шкіру та кістки голови."],
+["life","Черепахи вміють «розмовляти»","Дослідники виявили, що бразильська велетенська річкова черепаха використовує понад десять різних звуків, зокрема спілкується з черенятами."],
+["sea","Магнітний компас","Морські черепахи орієнтуються в океані за магнітним полем Землі."],
+["sea","Черепахи «плачуть»","Так вони виводять надлишок солі: у морських черепах біля очей є спеціальні залози."],
+["sea","Арибада","Черепахи ридлі зграями виходять відкладати яйця на один пляж: за кілька днів їх можуть бути тисячі."]
+];
+var T={body:"Тіло",life:"Життя",sea:"Море",land:"Суша"};
+var g=document.getElementById("grid");
+F.forEach(function(f){
+  var d=document.createElement("article");
+  d.className="fact";d.dataset.t=f[0];
+  d.innerHTML="<h2></h2><p></p><small>"+T[f[0]]+"</small>";
+  d.querySelector("h2").textContent=f[1];
+  d.querySelector("p").textContent=f[2];
+  g.appendChild(d);
+});
+var last=-1,r=document.getElementById("random");
+document.getElementById("btn").onclick=function(){
+  var i;do{i=Math.floor(Math.random()*F.length)}while(i===last);last=i;
+  r.innerHTML="<b></b><span></span>";
+  r.firstChild.textContent=F[i][1];
+  r.lastChild.textContent=F[i][2];
+  r.scrollIntoView({behavior:"smooth",block:"center"});
+};
+document.querySelectorAll(".chip").forEach(function(c){
+  c.onclick=function(){
+    document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===c)});
+    var k=c.dataset.f;
+    document.querySelectorAll(".fact").forEach(function(a){a.hidden=k!=="all"&&a.dataset.t!==k});
+  };
+});
+</script>
+</body>
+</html>
